@@ -10,13 +10,15 @@ Dự án này tập trung vào việc xác định cấu trúc cộng đồng (c
 - **Hyperparameter Optimization**: Tích hợp công cụ **Grid Search** để tìm bộ tham số **(k, threshold, resolution)** tối ưu dựa trên các thang đo chuẩn **ARI** và **NMI**.
 - **Semantic Visualization**: Tự động sinh lưới hình ảnh đại diện cho các cụm để đánh giá sự đồng nhất về mặt ngữ nghĩa giữa các nhãn gốc và kết quả phân cụm.
 
-## 📊 Kết quả thực nghiệm
+## Kết quả thực nghiệm
 
 ### Trực quan hóa các cụm (Output)
 
 Dưới đây là ví dụ về các cụm hình ảnh có cùng đặc điểm ngữ nghĩa được thuật toán tìm ra sau quá trình phân tích:
 
 ![Kết quả phân cụm tiêu biểu](output/cluster_images_grid_1.png)
+_Hình ảnh: Minh họa các cụm ảnh có sự đồng nhất về mặt ngữ nghĩa (semantic similarity) được trích xuất từ bộ dữ liệu._
+
 ![Kết quả phân cụm tiêu biểu](output/cluster_images_grid_2.png)
 _Hình ảnh: Minh họa các cụm ảnh có sự đồng nhất về mặt ngữ nghĩa (semantic similarity) được trích xuất từ bộ dữ liệu._
 
@@ -36,12 +38,12 @@ Dựa trên quá trình **Grid Search**, bộ tham số mang lại hiệu quả 
 Hệ thống được vận hành qua 4 giai đoạn chính:
 
 - **1. Feature Extraction:**
-- Sử dụng mô hình openai/clip-vit-large-patch14.
-  Công thức ZCA Whitening:
+Sử dụng mô hình openai/clip-vit-large-patch14.
+Công thức ZCA Whitening:
   $$W = V \Lambda^{-1/2} V^T$$
 - **2. Grid Search**: Thử nghiệm $k \in [15, 80]$ và Threshold từ $0.1$ đến $0.6$ để tìm điểm cân bằng giữa độ phủ và độ chính xác.
 - **3. Community Detection**: Triển khai thuật toán Leiden với lớp **CPMVertexPartition** (Constant Potts Model) để phân tách các cộng đồng trong đồ thị đặc trưng.
-- **Visualization**: Trích xuất các mẫu ảnh từ mỗi cụm để đánh giá kết quả bằng mắt thường.
+- **4. Visualization**: Trích xuất các mẫu ảnh từ mỗi cụm để đánh giá kết quả bằng mắt thường.
 
 ## Cài đặt
 
